@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or exact rational verification suite, please cite this work as below."
+type: software
+title: "A Universal Finite-Order Flag-Algebra Barrier for Weighted Hypergraph Turan Densities"
+version: 1.0.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/xccElephant/weighted-turan-flag-barrier"
+authors:
+  - family-names: Xiang
+    given-names: Chucheng
+    email: xcc2020@mail.ustc.edu.cn
+    orcid: "https://orcid.org/0009-0000-3310-5528"
+keywords:
+  - weighted Turan density
+  - hypergraph Turan problem
+  - flag algebras
+  - semidefinite programming
+  - generalized triangle F5
+  - tetrahedron K4(3)
+  - exact rational verification

@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,stmaryrd}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Universal Finite-Order Flag-Algebra Barrier for Weighted Hypergraph Turan Densities},
+  pdfauthor={Chucheng Xiang}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\dens}{\operatorname{dens}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Range}{\operatorname{Range}}
+\newcommand{\SDP}{\operatorname{SDP}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\textbf{A Universal Finite-Order Flag-Algebra Barrier\\for Weighted Hypergraph Tur\'an Densities}}
+
+\author{
+  Chucheng Xiang\\
+  \texttt{xcc2020@mail.ustc.edu.cn}\\
+  \small ORCID: \href{https://orcid.org/0009-0000-3310-5528}{0009-0000-3310-5528}
+}
+
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+James, Lidick\'y, and Mubayi (\texttt{arXiv:2610.39085}) recently initiated the systematic study of weighted Tur\'an densities $\pi_{\N}(F, t)$ for $3$-uniform hypergraphs, determining $\pi_{\N}(F_5, t)$ for all $t \ge 1$ for the generalized triangle $F_5 = \{abc, abd, cde\}$ and conjecturing that $\pi_{\N}(K_4^{(3)}, 4k+2) = k$ for every $k \ge 0$, with $\pi_{\N}(K_4^{(3)}, 6) = 1$ singled out as the flagship open case (where their flag-algebra bound gives $1.0096342$).
+
+We prove three results clarifying the method-barrier landscape of this problem:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item \textbf{Universal finite-order bare flag-algebra barrier (Theorem~\ref{thm:general-barrier}):} Let $F$ be any $3$-graph with $e(F) \ge 2$ satisfying the $3$-partite balance condition $e_F(C_1,C_2,C_3) - k\, b_F(C_1,C_2,C_3) \le 1$ for all disjoint $C_1,C_2,C_3 \subseteq V(F)$. Then for every fixed order $N \ge \max(4, v(F))$, the bare Order-$N$ flag-algebra SDP upper bound for $\pi_{\N}(F, k\cdot e(F) + 2)$ is strictly greater than $k$. In particular, bare finite-order flag algebras cannot prove Conjecture~1 for $(K_4^{(3)}, 4k+2)$ ($k \ge 1$) \emph{nor even James--Lidick\'y--Mubayi's already-proved theorem for $(F_5, 3k+2)$ ($k \ge 1$)}, nor the analogous statements for $K_4^{(3)-}$, the tight $5$-cycle $C_5^{(3)}$, the Fano plane $F_7$, $K_r^{(3)}$ ($r \ge 4$), or $F_{3,2}$ ($k \ge 2$). The barrier persists upon adjoining any linear inequality $p(w \le k-1) \ge c\, p(w = k+1)$ with $c \in (0, 1)$.
+  \item \textbf{Sharp Order-$5$ vertex-degree stationarity dichotomy (Theorem~\ref{thm:stationarity}):} When exact vertex-degree stationarity $\Var_v(d_w(v)) = 0$ is adjoined at Order~$5$, $(F_5, 3k+2)$ collapses completely to $M \le k$ for every $k \ge 1$ via a short combinatorial double-count without using any PSD block, whereas $(K_4^{(3)}, 6)$ still admits an explicit zero-float exact rational Order-$5$ stationary primal witness at density $101/100 > 1$. Moreover, we prove a structural obstruction showing that augmenting the bare barrier construction with the bowtie graph $G_2$ cannot satisfy $\Var_v(d_w(v)) = 0$ at any order $N \ge 5$.
+  \item \textbf{Elementary $2$-active pair-peeling bound (Theorem~\ref{thm:peeling}):} Every $(K_4^{(3)}, 6)$-free $\{0,1,2\}$-weighted $3$-graph $(A, B)$ satisfies $|A| \le 2|B| + \binom{n}{2}$, yielding the computer-free inequality $\pi_{\N}(K_4^{(3)}, 6) \le 1 + \frac{1}{2}\pi(K_4^{(3)-})$ (hence $\le 7/6$ without computer assistance and $\le 8/7$ via $\pi(K_4^{(3)-}) = 2/7$) and establishing a linear lower bound $p(B)/p(A) \ge 1/2 - o(1)$ that beats the $O_N(p(A)^2)$ quadratic barrier of every bare finite-order flag algebra.
+\end{enumerate}
+All finite-order range inclusions, Vandermonde recoveries, Schur-complement witnesses at Orders~$4$, $5$, and $6$, and the Order-$5$ stationary witness are certified by an accompanying zero-float exact rational Python verifier using only the standard library.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $V$ be an $n$-element vertex set. A \emph{weighted $3$-uniform hypergraph} (or weighted $3$-graph) on $V$ is a function $w : \binom{V}{3} \to \N = \{0, 1, 2, \dots\}$ with total weight $w(G) = \sum_{e \in \binom{V}{3}} w(e)$. Following James, Lidick\'y, and Mubayi~\cite{JLM2026}, for a nonempty $3$-graph $F$ with $v(F) = |V(F)|$ vertices and $e(F) = |E(F)|$ edges and an integer $t \ge 1$, a weighted $3$-graph $(G, w)$ is \emph{$(F, t)$-free} if every copy of $F$ in $K_n^{(3)}$ satisfies the strict inequality
+\[
+  \sum_{e \in E(F)} w(\psi(e)) < t \qquad (\text{equivalently, } \le t - 1).
+\]
+The weighted Tur\'an number and weighted Tur\'an density are
+\[
+  \ex_{\N}(n, F, t) := \max\bigl\{w(G) : |V(G)| = n,\; (G, w)\text{ is }(F, t)\text{-free}\bigr\},
+  \qquad
+  \pi_{\N}(F, t) := \lim_{n \to \infty} \frac{\ex_{\N}(n, F, t)}{\binom{n}{3}}.
+\]
+This generalizes the weighted graph Tur\'an problem of Bondy--Tuza~\cite{BondyTuza} and F\"uredi--K\"undgen~\cite{FurediKundgen} to $3$-uniform hypergraphs.
+
+In~\cite{JLM2026}, James, Lidick\'y, and Mubayi proved the first tight asymptotic, stability, and exact weighted Tur\'an theorems for $3$-graphs by determining $\pi_{\N}(F_5, t)$ for the generalized triangle $F_5 = \{abc, abd, cde\}$: for every integer $k \ge 0$,
+\begin{equation}\label{eq:jlm-f5}
+  \pi_{\N}(F_5, 3k+1) = \pi_{\N}(F_5, 3k+2) = k,
+  \qquad
+  \pi_{\N}(F_5, 3k+3) = k + \frac{2}{9}.
+\end{equation}
+For the tetrahedron $K_4^{(3)}$, they formulated Conjecture~1 of~\cite{JLM2026}: for every integer $k \ge 0$,
+\begin{align*}
+  \pi_{\N}(K_4^{(3)}, 4k+1) &= \pi_{\N}(K_4^{(3)}, 4k+2) = k, \\
+  \pi_{\N}(K_4^{(3)}, 4k+3) &= k + \pi(K_4^{(3)-}), \qquad
+  \pi_{\N}(K_4^{(3)}, 4k+4) = k + \pi(K_4^{(3)}).
+\end{align*}
+They singled out $\pi_{\N}(K_4^{(3)}, 6) = 1$ as ``perhaps the most attractive conjecture'' and used Razborov's flag-algebra method~\cite{Razborov2007} to obtain the numerical upper bound $\pi_{\N}(K_4^{(3)}, 6) \le 1.0096342$ (alongside $1.3014595$ for $t=7$, where the conjectured value is $1 + 2/7 = 9/7$ by the recent resolution $\pi(K_4^{(3)-}) = 2/7$ of Balogh, Lidick\'y, Pfender, and Volec~\cite{BLPV2026}).
+
+Why did flag algebras leave a stubborn positive gap above $1$ on $\pi_{\N}(K_4^{(3)}, 6)$? And why did James, Lidick\'y, and Mubayi rely on combinatorial stability arguments rather than flag algebras to prove $\pi_{\N}(F_5, 3k+2) = k$?
+
+The purpose of this note is to give a clean, structural answer. While general undecidability and SOS-incompleteness results for flag algebras and weighted kernels are known~\cite{HatamiNorine2011,BRST2020,BRW2024}, our Theorem~\ref{thm:general-barrier} exhibits an explicit, elementary, primal-feasible Order-$N$ pseudo-distribution for \emph{every} fixed order $N \ge \max(4, v(F))$ directly at the weighted hypergraph threshold $t = k\cdot e(F) + 2$. In particular, bare finite-order flag-algebra SDPs cannot even prove James--Lidick\'y--Mubayi's own already-proved $(F_5, 3k+2)$ theorem~\eqref{eq:jlm-f5} for any $k \ge 1$.
+
+\subsection{Main Results}
+
+For a $3$-graph $F$ and three pairwise disjoint subsets $C_1, C_2, C_3 \subseteq V(F)$, let $e_F(C_1, C_2, C_3)$ be the number of edges of $F$ intersecting each of $C_1, C_2, C_3$ in one vertex, and let
+\[
+  b_F(C_1, C_2, C_3) := \bigl|\{e \in E(F) : \exists\, i \in \{1, 2, 3\} \text{ with } |e \cap C_i| \ge 2\}\bigr|
+\]
+be the number of edges of $F$ containing at least two vertices in some part $C_i$. For an integer $k \ge 1$, we say that $F$ satisfies \emph{Condition~$(\star_k)$} if
+\begin{equation}\label{eq:star-k}\tag{$\star_k$}
+  e_F(C_1, C_2, C_3) - k\, b_F(C_1, C_2, C_3) \le 1
+  \qquad \text{for all pairwise disjoint } C_1, C_2, C_3 \subseteq V(F).
+\end{equation}
+Notice that $(\star_1)$ implies $(\star_k)$ for every $k \ge 1$.
+
+For any fixed integer $N \ge \max(4, v(F))$, let $\mathcal{G}_N(F, t)$ denote the set of isomorphism classes of $(F, t)$-free weighted $3$-graphs on $N$ vertices with edge weights in $\{0, 1, \dots, t-1\}$. The \emph{bare Order-$N$ flag-algebra SDP upper bound} $\SDP_N(\pi_{\N}(F, t))$ is the optimal value of maximizing the average edge weight $\dens(x) = \sum_{G \in \mathcal{G}_N} x_G \dens(G)$ over all probability distributions $x \in \Delta(\mathcal{G}_N(F, t))$ such that the flag-algebra moment matrix $M_{\sigma, m}(x) = \sum_{G \in \mathcal{G}_N} x_G P_{\sigma, m}[G]$ is positive semidefinite for every admissible type $\sigma$ ($|\sigma| = s$) and flag size $m$ satisfying $2m - s \le N$.
+
+\begin{theorem}[Universal Bare Finite-Order Flag-Algebra Barrier]\label{thm:general-barrier}
+Let $k \ge 1$ be an integer, and let $F$ be a $3$-graph with $e(F) \ge 2$ satisfying Condition~\eqref{eq:star-k}. Then for every fixed integer $N \ge \max(4, v(F))$,
+\[
+  \SDP_N\bigl(\pi_{\N}(F, k\cdot e(F) + 2)\bigr) > k.
+\]
+More precisely, there exists a constant $C_{F,k,N} > 0$ such that for all sufficiently small $\alpha > 0$, there is a primal-feasible Order-$N$ distribution $x^{(\alpha)} \in \Delta(\mathcal{G}_N(F, k\cdot e(F) + 2))$ satisfying
+\begin{align*}
+  p_{x^{(\alpha)}}(w = k+1) &= \alpha + O_N(\alpha^2), \qquad
+  p_{x^{(\alpha)}}(w \le k-1) \le C_{F,k,N}\,\alpha^2, \\
+  \dens(x^{(\alpha)}) &= k + \alpha - O_N(\alpha^2) > k.
+\end{align*}
+Moreover, if $F$ satisfies $(\star_1)$, then $x^{(\alpha)}$ is supported solely on $\{k-1, k, k+1\}$-weighted $3$-graphs. In all cases, adjoining any upper bound $p(w = k+1) \le c_0$ ($c_0 > 0$) or any linear inequality $p(w \le k-1) \ge c\, p(w = k+1)$ with $c \in (0, 1)$ (or $p(w = k-1) \ge c\, p(w = k+1)$ when $(\star_1)$ holds) still leaves the Order-$N$ SDP optimum strictly greater than $k$.
+\end{theorem}
+
+\begin{proposition}[Scope and Sharpness of Condition~\eqref{eq:star-k}]\label{prop:families}\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item Condition~$(\star_1)$ (and hence Theorem~\ref{thm:general-barrier} for every $k \ge 1$) holds for $K_4^{(3)}$, $K_4^{(3)-}$, $F_5$, the tight $5$-cycle $C_5^{(3)} = \{012, 123, 234, 340, 401\}$, the Fano plane $F_7$, $K_5^{(3)-}$, and every complete $3$-graph $K_r^{(3)}$ ($r \ge 4$).
+  \item The $3$-graph $F_{3,2} = \{123, 124, 125, 345\}$ violates $(\star_1)$ (attaining $e_F - b_F = 3 - 1 = 2$) but satisfies $(\star_k)$ for every $k \ge 2$.
+  \item By contrast, for the three $2$-edge $3$-graphs $K_{1,1,2}^{(3)}$ (two triples sharing $2$ vertices), $P_2^{(3)}$ (sharing $1$ vertex), and $M_2^{(3)}$ (disjoint), all of which violate $(\star_k)$, bare flag algebras immediately certify $\SDP_N(\pi_{\N}(F, 2k+2)) = k$ at Orders $N = 4, 5, 6$, respectively.
+\end{enumerate}
+\end{proposition}
+
+A natural objection from flag-algebra practice is that tight Tur\'an proofs rarely use bare $\SDP_N$ alone: they commonly adjoin \emph{vertex-degree stationarity} constraints arising from vertex cloning. Let $\sigma_1$ be the $1$-vertex type, $d_w = \sum_c c\, F_c^{(1,3)}$ be the weighted degree $1$-flag of size $3$, and $M = \dens(x)$. At any order $N \ge 5$, exact vertex-degree stationarity $\Var_v(d_w(v)) = \llbracket (d_w - M)^2 \rrbracket_{\sigma_1} = 0$ is equivalent (given $M_{\sigma_1,3}(x) \succeq 0$) to the linear system $M_{\sigma_1,3}(x)(d_w - M) = 0$. Our second result reveals a sharp dichotomy between $F_5$ and $K_4^{(3)}$ under exact vertex-degree stationarity at Order~$5$, together with an exact obstruction explaining why the bare barrier construction does not naively lift to a stationary barrier for general $N \ge 5$.
+
+\begin{theorem}[Order-$5$ Stationarity Dichotomy and Bowtie Obstruction]\label{thm:stationarity}\leavevmode
+\begin{enumerate}[nosep,label=(\alph*)]
+  \item \textbf{Collapse for $(F_5, 3k+2)$:} For every $k \ge 1$, every $(F_5, 3k+2)$-free weighted $3$-graph $G$ on $5$ vertices (over all $\N$) satisfies
+  \[
+    \sum_{\substack{(v_0; S_1, S_2) \\ w(v_0, S_1) > k}} \bigl(w(v_0, S_1) - k\bigr)\bigl(w(v_0, S_2) - k\bigr) \le 0,
+  \]
+  where the sum runs over all $30$ ordered triples $(v_0; S_1, S_2)$ with $S_1, S_2$ disjoint $2$-subsets of $V(G)\setminus\{v_0\}$. Consequently, the Order-$5$ flag-algebra relaxation for $(F_5, 3k+2)$ augmented with $M_{\sigma_1, 3}(x)(d_w - M) = 0$ is infeasible for every $M > k$ (without using any PSD constraint).
+  \item \textbf{Survival for $(K_4^{(3)}, 6)$:} In contrast, the Order-$5$ flag-algebra SDP for $(K_4^{(3)}, 6)$ augmented with exact vertex-degree stationarity $M_{\sigma_1,3}(x)(d_w - M) = 0$ still fails to reach $1$: there exists an explicit rational primal distribution $x \in \Delta(\mathcal{G}_5(K_4^{(3)}, 6))$ supported on $32$ graphs with common denominator $300{,}000$ such that $\dens(x) = 101/100 > 1$, $M_{\sigma_1,3}(x)(d_w - 101/100) = 0$ identically, $p_x(w=0)/p_x(w=2) = 361/436 > 1/2$, and all five Order-$5$ moment matrices are positive semidefinite.
+  \item \textbf{Structural obstruction to naive bowtie extension:} Let $G_2 \in \mathcal{G}_N(K_4^{(3)}, 4k+2)$ ($N \ge 5$) be the bowtie graph having two weight-$(k+1)$ edges sharing one vertex and all other edges of weight $k$, and let $G_{-1}$ have one weight-$(k-1)$ edge and all other edges of weight $k$. Any mixture
+  \[
+    x = (1 - \gamma_+ - \gamma_- - \lambda_2 - \beta)\mathbf{e}_{G_0} + \gamma_+ \mathbf{e}_{G_1} + \gamma_- \mathbf{e}_{G_{-1}} + \lambda_2 \mathbf{e}_{G_2} + \beta y
+  \]
+  with $\beta \ge 0$, $y$ supported on $\{k-1, k, k+1\}$-weighted $N$-graphs, $\dens(x) = k + \varepsilon > k$, and $p_x(w = k-1) > 0$, can satisfy $M_{\sigma_1,3}(x)(d_w - M) = 0$ only if $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. Since every step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(t)$ of Theorem~\ref{thm:general-barrier} satisfies $M_{k-1, k+1}(W) < M_{k-1, k-1}(W)$, adding $G_2$ and $G_{-1}$ to Theorem~\ref{thm:general-barrier} provably cannot achieve $\Var_v(d_w(v)) = 0$ at any order $N \ge 5$.
+\end{enumerate}
+\end{theorem}
+
+Finally, complementing the $O_N(p(A)^2)$ quadratic barrier of Theorem~\ref{thm:general-barrier} for $(K_4^{(3)}, 6)$, we give a short purely combinatorial proof of a \emph{linear} lower bound on $p(B)/p(A)$.
+
+\begin{theorem}[$2$-Active Pair-Peeling Bound]\label{thm:peeling}
+Let $w : \binom{[n]}{3} \to \{0, 1, 2\}$ be a $(K_4^{(3)}, 6)$-free weighted $3$-graph, and set $A = w^{-1}(2)$ and $B = w^{-1}(0)$. Then
+\[
+  |A| \le 2|B| + \binom{n}{2},
+  \qquad \text{and hence} \qquad
+  p(B) \ge \frac{1}{2} p(A) - o(1).
+\]
+Consequently, $\pi_{\N}(K_4^{(3)}, 6) \le 1 + \frac{1}{2}\pi(K_4^{(3)-})$.
+\end{theorem}
+
+Substituting de Caen's elementary upper bound $\pi(K_4^{(3)-}) \le 1/3$~\cite{deCaen1983} gives the completely computer-free bound $\pi_{\N}(K_4^{(3)}, 6) \le 7/6 \approx 1.166667$, while substituting the computer-assisted theorem $\pi(K_4^{(3)-}) = 2/7$ of~\cite{BLPV2026} yields $\pi_{\N}(K_4^{(3)}, 6) \le 8/7 \approx 1.142857$. Notably, by Theorem~\ref{thm:general-barrier}, even adjoining $p(B) \ge \frac{1}{2} p(A)$ to bare Order-$N$ flag algebras still leaves $\SDP_N > 1$ for every $N \ge 4$.
+
+\section{Proof of Theorem~\ref{thm:general-barrier} and Proposition~\ref{prop:families}}\label{sec:barrier}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general-barrier}]
+Fix $k \ge 1$, a $3$-graph $F$ with $e(F) \ge 2$ satisfying~\eqref{eq:star-k}, and an integer $N \ge \max(4, v(F))$. Set $t = k\cdot e(F) + 2$, and let $w_{\mathrm{low}} = k - 1$ if $F$ satisfies $(\star_1)$ and $w_{\mathrm{low}} = 0$ otherwise (note that $w_{\mathrm{low}} = k - 1 = 0$ when $k = 1$). Let $G_0 \in \mathcal{G}_N(F, t)$ be the constant-$k$ weighted $3$-graph on $N$ vertices, and let $G_1 \in \mathcal{G}_N(F, t)$ be the unique weighted $3$-graph on $N$ vertices with one edge of weight $k+1$ and all other $\binom{N}{3} - 1$ edges of weight $k$. Both $G_0$ and $G_1$ are $(F, t)$-free because any copy of $F$ in $G_1$ uses the unique weight-$(k+1)$ edge at most once, so its weight is at most $k\cdot e(F) + 1 < t$.
+
+We work in the full admissible alphabet $\{0, 1, \dots, t-1\}$. Every distribution we construct will be supported solely on $\{w_{\mathrm{low}}, k, k+1\}$-weighted $N$-graphs; embedding such a distribution into $\Delta(\mathcal{G}_N(F, t))$ simply zero-pads all rows and columns of $M_{\sigma, m}$ corresponding to flags containing weights outside $\{w_{\mathrm{low}}, k, k+1\}$ and sets $M_{\sigma, m} = 0 \succeq 0$ for every type $\sigma$ containing a weight outside $\{w_{\mathrm{low}}, k, k+1\}$, preserving positive semidefiniteness identically.
+
+\medskip\noindent\textbf{Step 1: Moment matrices of $G_0$ and $G_1$.}
+Fix an admissible type $\sigma$ of size $s = |\sigma| \ge 0$ and a flag size $m = s + r$ ($r \ge 1$) with $2m - s \le N$. Write $F_{\mathbf{k}} \in \mathcal{F}(\sigma, m)$ for the flag in which every edge outside $\sigma$ has weight $k$, and $\mathcal{F}_1(\sigma, m)$ for the set of flags on $\sigma$ of size $m$ having exactly one edge outside $\sigma$ of weight $k+1$ and all other edges outside $\sigma$ of weight $k$.
+\begin{itemize}[nosep,leftmargin=1.5em]
+  \item \emph{Case 1 ($\sigma$ is not all-$k$, so $s \ge 3$):} Then $P_{\sigma, m}[G_0] = 0$. If $\sigma$ contains any weight outside $\{k, k+1\}$ or at least two edges of weight $k+1$, then $P_{\sigma, m}[G_1] = 0$. If $\sigma$ contains exactly one edge of weight $k+1$ and all other edges of weight $k$, then every embedding of $\sigma$ into $G_1$ covers $G_1$'s unique weight-$(k+1)$ edge, forcing both disjoint $r$-extensions to be $F_{\mathbf{k}}$; hence $P_{\sigma, m}[G_1] = c_{\sigma, m}\,\mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T \succeq 0$ with $c_{\sigma, m} \ge 0$.
+  \item \emph{Case 2 ($\sigma$ is all-$k$, including $s \in \{0, 1, 2\}$):} Then $P_{\sigma, m}[G_0] = \mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T$. In $G_1$, for any embedding $\theta : [s] \hookrightarrow [N]$ inducing $\sigma$ and any pair of disjoint $r$-extensions $R_1, R_2 \subseteq [N] \setminus \mathrm{im}(\theta)$, the unique weight-$(k+1)$ edge of $G_1$ can lie in at most one of $\mathrm{im}(\theta) \cup R_1$ and $\mathrm{im}(\theta) \cup R_2$. Consequently,
+  \[
+    P_{\sigma, m}[G_1] = a_{\sigma, m}\,\mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T + \mathbf{e}_{F_{\mathbf{k}}}\mathbf{v}_{\sigma, m}^T + \mathbf{v}_{\sigma, m}\mathbf{e}_{F_{\mathbf{k}}}^T,
+    \qquad
+    \mathbf{v}_{\sigma, m} = \sum_{\tilde{F} \in \mathcal{F}_1(\sigma, m)} \lambda_{\tilde{F}}\,\mathbf{e}_{\tilde{F}},
+  \]
+  with $a_{\sigma, m} \ge 0$ and $\lambda_{\tilde{F}} \ge 0$. Setting $\mathbf{w}_{\sigma, m} := \sum_{\tilde{F} \in \mathcal{F}_1(\sigma, m)} \lambda_{\tilde{F}}(\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}})$ and $L_{\sigma, m} := \sum_{\tilde{F}} \lambda_{\tilde{F}}$, we have
+  \begin{equation}\label{eq:pg1-decomp}
+    P_{\sigma, m}[G_1] = (a_{\sigma, m} + 2 L_{\sigma, m})\,\mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T + \mathbf{e}_{F_{\mathbf{k}}}\mathbf{w}_{\sigma, m}^T + \mathbf{w}_{\sigma, m}\mathbf{e}_{F_{\mathbf{k}}}^T.
+  \end{equation}
+\end{itemize}
+
+\medskip\noindent\textbf{Step 2: Step-function hypergraphons and Vandermonde staircase.}
+Fix any Case-2 pair $(\sigma, m)$ ($|\sigma| = s$, $r = m - s \ge 1$, $2m - s \le N$) and any flag $\tilde{F} \in \mathcal{F}_1(\sigma, m)$. Let $e_0$ be the unique weight-$(k+1)$ edge of $\tilde{F}$, and set $k_0 := |e_0 \setminus \sigma| \in \{1, 2, 3\}$. For any $t \in \bigl(0, \frac{1}{s + k_0}\bigr)$, define two step-function weighted hypergraphons $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ on $s + k_0 + 1$ parts $U \cup \{D\}$, where $U = \{V_0, \dots, V_{s-1}, A_1, \dots, A_{k_0}\}$ consists of $s + k_0$ parts of measure $t$ each and $D$ has measure $1 - (s + k_0)t > 0$, by assigning weights to triples of parts as follows:
+\begin{enumerate}[nosep,leftmargin=1.8em]
+  \item Any triple containing at least two vertices in the same part of $U$ (including triples with two vertices in some $u \in U$ and one vertex in $D$) receives weight $w_{\mathrm{low}}$.
+  \item In $W_{\tilde{F}}^{(1)}(t)$, the unique cross triple of three distinct parts in $U$ corresponding to $e_0$ receives weight $k + 1$; in $W_{\tilde{F}}^{(0)}(t)$, it receives weight $k$.
+  \item Every other triple (in particular, every triple with at least two vertices in $D$, every triple with one vertex in $D$ and two vertices in distinct parts of $U$, and every other cross triple of distinct parts in $U$) receives weight $k$.
+\end{enumerate}
+
+We verify that both $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ are $(F, t)$-free. For $W_{\tilde{F}}^{(0)}(t)$ every edge has weight $\le k$, so every copy of $F$ has weight $\le k\cdot e(F) < t$. For $W_{\tilde{F}}^{(1)}(t)$, let $\phi : V(F) \to U \cup \{D\}$ be any map (allowing distinct vertices of $F$ to share a part), and write $e_0 = \{u_1, u_2, u_3\} \subseteq U$ and $C_i := \phi^{-1}(u_i)$ for $i \in \{1, 2, 3\}$. The edges of $F$ receiving weight $k + 1$ are precisely those counted by $e_F(C_1, C_2, C_3)$, while every edge counted by $b_F(C_1, C_2, C_3)$ contains at least two vertices in some part $u_i \in U$ and therefore receives weight $w_{\mathrm{low}}$ (regardless of where its third vertex maps). Every remaining edge receives weight at most $k$. Hence the total weight of $\phi(F)$ is at most
+\[
+  k\cdot e(F) + e_F(C_1, C_2, C_3) - (k - w_{\mathrm{low}})\, b_F(C_1, C_2, C_3) \le k\cdot e(F) + 1 < t
+\]
+by Condition~\eqref{eq:star-k} (with $k - w_{\mathrm{low}} = 1$ under $(\star_1)$ and $k - w_{\mathrm{low}} = k$ under $(\star_k)$). Therefore, the induced $N$-vertex subgraph distributions of $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ belong to $\Delta(\mathcal{G}_N(F, t))$ and satisfy $M_{\tau, \ell} \succeq 0$ for all admissible $(\tau, \ell)$.
+
+Now fix the single ordered canonical embedding cell $\theta_0 \in V_0 \times \dots \times V_{s-1}$, which has measure $t^s > 0$ and induces the all-$k$ type $\sigma$ in both $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ (since $V_0, \dots, V_{s-1}$ are distinct parts of $U$ and $k_0 = |e_0 \setminus \sigma| \ge 1$). Let $\mathbf{q}^{(b)}(t) \in \R^{\mathcal{F}(\sigma, m)}$ be the conditional flag-density vector of $W_{\tilde{F}}^{(b)}(t)$ given $\theta_0$. By the identity $\frac{1}{2}(\mathbf{q}^{(1)}\mathbf{q}^{(1)T} + \mathbf{q}^{(0)}\mathbf{q}^{(0)T}) \succeq \frac{1}{4}(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})^T$ and dropping the remaining nonnegative cells $\theta \notin \theta_0$, we obtain
+\begin{equation}\label{eq:cell-psd}
+  \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(1)}(t)\bigr) + \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(0)}(t)\bigr)
+  \succeq \frac{t^s}{4}\, \Delta_{\tilde{F}}(t)\, \Delta_{\tilde{F}}(t)^T,
+  \qquad \Delta_{\tilde{F}}(t) := \mathbf{q}^{(1)}(t) - \mathbf{q}^{(0)}(t).
+\end{equation}
+For a random $r$-tuple $T = (p_1, \dots, p_r) \in (U \cup \{D\})^r$ of unlabeled vertex parts, $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ induce the exact same flag unless $T$ hits every part $A_1, \dots, A_{k_0}$. Every contributing tuple $T$ has probability $t^{|T^{-1}(U)|}(1 - (s+k_0)t)^{|T^{-1}(D)|}$ divisible by $t^{k_0}$ and of degree $\le r$ in $t$. The unique minimum-degree contribution $t^{k_0}$ arises precisely from the $\frac{r!}{(r-k_0)!}$ tuples $T$ hitting each of $A_1, \dots, A_{k_0}$ once and placing all remaining $r - k_0$ vertices in $D$. For every such tuple, all $s + k_0$ vertices in $U$ occupy distinct parts, so no triple repeats a part in $U$; hence $W_{\tilde{F}}^{(1)}(t)$ induces $\tilde{F}$ and $W_{\tilde{F}}^{(0)}(t)$ induces $F_{\mathbf{k}}$. Thus
+\[
+  \Delta_{\tilde{F}}(t) = \frac{r!}{(r - k_0)!}\, (\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}})\, t^{k_0} + \sum_{j = k_0 + 1}^{r} \mathbf{u}_j\, t^j.
+\]
+Choosing $r - k_0 + 1$ distinct values $t_1, \dots, t_{r-k_0+1} \in \bigl(0, \frac{1}{s+k_0}\bigr)$, Vandermonde invertibility implies $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \operatorname{span}\{\Delta_{\tilde{F}}(t_\ell) : 1 \le \ell \le r - k_0 + 1\}$.
+
+Let $x^{\mathrm{int}} \in \Delta(\mathcal{G}_N(F, t))$ be the uniform average of $\frac{1}{2}(W_{\tilde{F}}^{(1)}(t_\ell) + W_{\tilde{F}}^{(0)}(t_\ell))$ over all Case-2 pairs $(\sigma, m)$ with $2m - |\sigma| \le N$, all $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and all $\ell \in \{1, \dots, r - k_0 + 1\}$. Since $\Range(\sum A_i) = \sum \Range(A_i)$ for PSD matrices, \eqref{eq:cell-psd} yields $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \Range(M_{\sigma, m}(x^{\mathrm{int}}))$ for every $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and hence
+\[
+  \mathbf{w}_{\sigma, m} \in \Range\bigl(M_{\sigma, m}(x^{\mathrm{int}})\bigr)
+  \qquad \text{for every Case-2 pair } (\sigma, m).
+\]
+
+\medskip\noindent\textbf{Step 3: Schur-complement closure and linear-inequality corollaries.}
+For each Case-2 pair $(\sigma, m)$, let $C_{\sigma, m} := \mathbf{w}_{\sigma, m}^T M_{\sigma, m}(x^{\mathrm{int}})^+ \mathbf{w}_{\sigma, m} < \infty$, and set $C_{\max} := \max_{\sigma, m} C_{\sigma, m}$. For $\alpha > 0$, define
+\[
+  \gamma := \binom{N}{3}\alpha,
+  \qquad
+  \beta := 2 \binom{N}{3}^2 C_{\max}\,\alpha^2,
+  \qquad
+  x^{(\alpha)} := (1 - \gamma - \beta)\mathbf{e}_{G_0} + \gamma\,\mathbf{e}_{G_1} + \beta\, x^{\mathrm{int}}.
+\]
+For all $\alpha > 0$ small enough that $\gamma + \beta \le \frac{1}{2}$, we have $x^{(\alpha)} \in \Delta(\mathcal{G}_N(F, t))$. Every Case-1 block is a nonnegative combination of PSD matrices $P_{\sigma, m}[G_1]$ and $M_{\sigma, m}(x^{\mathrm{int}})$, hence PSD. For every Case-2 block $(\sigma, m)$, substituting~\eqref{eq:pg1-decomp} gives
+\[
+  M_{\sigma, m}(x^{(\alpha)}) = A_{\sigma, m}\,\mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T + \gamma(\mathbf{e}_{F_{\mathbf{k}}}\mathbf{w}_{\sigma, m}^T + \mathbf{w}_{\sigma, m}\mathbf{e}_{F_{\mathbf{k}}}^T) + \beta\, M_{\sigma, m}(x^{\mathrm{int}}),
+\]
+where $A_{\sigma, m} = 1 - \gamma - \beta + \gamma(a_{\sigma, m} + 2L_{\sigma, m}) \ge \frac{1}{2}$. For any vector $\mathbf{z}$, completing the square in $\mathbf{z}^T \mathbf{e}_{F_{\mathbf{k}}}$ and using $(\mathbf{z}^T \mathbf{w}_{\sigma, m})^2 \le C_{\sigma, m}\,(\mathbf{z}^T M_{\sigma, m}(x^{\mathrm{int}})\mathbf{z})$ (valid because $\mathbf{w}_{\sigma, m} \in \Range(M_{\sigma, m}(x^{\mathrm{int}}))$) yields
+\[
+  \mathbf{z}^T M_{\sigma, m}(x^{(\alpha)})\mathbf{z}
+  \ge \left(\beta - \frac{\gamma^2 C_{\sigma, m}}{A_{\sigma, m}}\right) \mathbf{z}^T M_{\sigma, m}(x^{\mathrm{int}})\mathbf{z}
+  \ge \bigl(\beta - 2\gamma^2 C_{\max}\bigr)\mathbf{z}^T M_{\sigma, m}(x^{\mathrm{int}})\mathbf{z} = 0.
+\]
+Hence $M_{\sigma, m}(x^{(\alpha)}) \succeq 0$ for every admissible $(\sigma, m)$. Moreover,
+\begin{align*}
+  p_{x^{(\alpha)}}(w = k+1) &= \alpha + \beta\, p_{x^{\mathrm{int}}}(w = k+1) = \alpha + O_N(\alpha^2), \\
+  p_{x^{(\alpha)}}(w \le k-1) &= \beta\, p_{x^{\mathrm{int}}}(w \le k-1) = O_N(\alpha^2),
+\end{align*}
+and $\dens(x^{(\alpha)}) = k + \alpha - \beta(k - \dens(x^{\mathrm{int}})) = k + \alpha - O_N(\alpha^2) > k$ for all sufficiently small $\alpha > 0$.
+
+Finally, any upper bound $p(w = k+1) \le c_0$ ($c_0 > 0$) is strictly slack as $\alpha \to 0^+$. To defeat any linear inequality $p(w \le k-1) \ge c\, p(w = k+1)$ with $c \in (0, 1)$ (or $p(w = k-1) \ge c\, p(w = k+1)$ when $(\star_1)$ holds), let $G_{k-1} \in \mathcal{G}_N(F, t)$ be the constant-$(k-1)$ $N$-graph (trivially PSD on all blocks), set $\lambda := c\, p_{x^{(\alpha)}}(w = k+1) = c\alpha + O_N(\alpha^2) > 0$, and form the convex combination $\tilde{x}^{(\alpha)} := (1 - \lambda)x^{(\alpha)} + \lambda\,\mathbf{e}_{G_{k-1}}$. Then $\tilde{x}^{(\alpha)}$ remains Order-$N$ PSD, satisfies
+\[
+  p_{\tilde{x}^{(\alpha)}}(w = k-1) \ge \lambda = c\, p_{x^{(\alpha)}}(w = k+1) \ge c(1-\lambda) p_{x^{(\alpha)}}(w = k+1) = c\, p_{\tilde{x}^{(\alpha)}}(w = k+1),
+\]
+and has density $\dens(\tilde{x}^{(\alpha)}) = k + (1 - c)\alpha - O_N(\alpha^2) > k$ for all sufficiently small $\alpha > 0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:families}]
+For part~(a), let $F = K_r^{(3)}$ ($r \ge 4$) and let $C_1, C_2, C_3 \subseteq V(F)$ be disjoint of sizes $a \ge b \ge c \ge 0$. If $c = 0$, then $e_F = 0 \le 1$. If $a = b = c = 1$, then $e_F - b_F = 1 - 0 = 1$. If $a \ge 2$ and $b = c = 1$, then $e_F = a$ and $b_F \ge 2\binom{a}{2} = a(a-1) \ge a$, so $e_F - b_F \le 0$. If $a \ge b \ge 2$ and $c \ge 1$, then $b_F \ge \binom{a}{2}(b+c) + \binom{b}{2}(a+c) + \binom{c}{2}(a+b)$, so
+\begin{align*}
+  2(b_F - e_F) &\ge ab(a+b-2) + bc(b+c-2) + ca(c+a-2) - 2abc \\
+  &= a(b-c)^2 + b(c-a)^2 + c(a-b)^2 + 2abc\Bigl(2 - \frac{1}{a} - \frac{1}{b} - \frac{1}{c}\Bigr) \ge 0,
+\end{align*}
+since $\frac{1}{a} + \frac{1}{b} + \frac{1}{c} \le \frac{1}{2} + \frac{1}{2} + 1 = 2$. Thus $e_F - b_F \le 0 \le 1$ for every $K_r^{(3)}$ ($r \ge 4$).
+
+For $F_5 = \{abc, abd, cde\}$, if $e_F(C_1, C_2, C_3) \ge 2$ then two distinct edges of $F_5$ are rainbow across $(C_1, C_2, C_3)$. If these are $abc$ and $abd$, then $c$ and $d$ lie in the same part $C_i$, so $cde$ repeats $C_i$ (and cannot be rainbow); hence $e_F = 2$, $b_F = 1$, and $e_F - b_F = 1$. If instead $abc$ and $cde$ are rainbow, then $a, b$ occupy the two parts other than $c$'s part and $d$ also lies in one of those two parts, so $abd$ repeats a part in $\{C_1, C_2, C_3\}$; again $e_F = 2, b_F = 1$, and $e_F - b_F = 1$. The remaining finite families $K_4^{(3)-}, C_5^{(3)}, F_7, K_5^{(3)-}$ and part~(b) for $F_{3,2}$ (where $C_1 = \{1\}, C_2 = \{2\}, C_3 = \{3,4,5\}$ attains $e_F = 3, b_F = 1$) are verified exhaustively over all $4^{v(F)}$ assignments in \texttt{verify\_barrier.py} (Suite~1).
+
+For part~(c), let $F \in \{K_{1,1,2}^{(3)}, P_2^{(3)}, M_2^{(3)}\}$ and $t = 2k+2$ (sum $\le 2k+1$), with $s \in \{2, 1, 0\}$ the intersection size of the two edges of $F$ and $N = 6 - s \in \{4, 5, 6\}$. Consider the Order-$N$ moment matrix $M_{\sigma, 3}(x)$ where $\sigma$ is the $s$-vertex empty-edge type (so $2\cdot 3 - s = N$). Every pair of weight-$i$ and weight-$j$ edges with $i, j \ge k+1$ intersecting in $s$ vertices creates a copy of $F$ of weight $i + j \ge 2k+2$, which is forbidden. Hence the principal submatrix of $M_{\sigma, 3}(x)$ indexed by weights $\{k+1, \dots, 2k+1\}$ is identically zero. By positive semidefiniteness of $M_{\sigma, 3}(x)$, every row $i \ge k+1$ vanishes identically, so $p_x(w = i) = \sum_j M_{\sigma, 3}(x)_{i, j} = 0$ for all $i \ge k+1$, forcing $\dens(x) \le k$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:stationarity}: The Order-\texorpdfstring{$5$}{5} Stationarity Dichotomy}\label{sec:stationarity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stationarity}]
+\textbf{Part (a).} Let $k \ge 1$ and let $G$ be any $(F_5, 3k+2)$-free weighted $3$-graph on $5$ vertices with weights $w : \binom{[5]}{3} \to \N$. Write $\delta(e) := w(e) - k$, so every copy $\{abc, abd, cde\}$ of $F_5$ satisfies $\delta(abc) + \delta(abd) + \delta(cde) \le 1$.
+
+Consider any unordered $(+, +)$-bowtie $\{e_1, e_2\} = \{\{v_0, a, b\}, \{v_0, c, d\}\}$ with $x := \delta(e_1) \ge 1$ and $y := \delta(e_2) \ge 1$. Four copies of $F_5$ contain both $e_1$ and $e_2$, forcing
+\[
+  \delta(abc),\; \delta(abd),\; \delta(cda),\; \delta(cdb) \;\le\; 1 - x - y \;\le\; -1.
+\]
+Assign to the unordered bowtie $\{e_1, e_2\}$ the four ordered $(+, -)$-bowties
+\[
+  (c; \{v_0, d\}, \{a, b\}),\quad (d; \{v_0, c\}, \{a, b\}),\quad (a; \{v_0, b\}, \{c, d\}),\quad (b; \{v_0, a\}, \{c, d\}),
+\]
+which have four distinct centers $a, b, c, d$. We claim that each ordered $(+, -)$-bowtie $(u; S_1, S_2)$ (with $\delta(u \cup S_1) > 0$ and $\delta(u \cup S_2) < 0$) is assigned to \emph{at most one} unordered $(+, +)$-bowtie. Indeed, writing $S_1 = \{p, q\}$ and $S_2 = \{r, s\}$, an unordered $(+, +)$-bowtie charging $(u; \{p, q\}, \{r, s\})$ must consist of $e_1 = \{u, p, q\}$ together with either $\{p, r, s\}$ (centered at $p$) or $\{q, r, s\}$ (centered at $q$). Both cannot simultaneously have $\delta \ge 1$, because $\{r, s, p\}, \{r, s, q\}, \{p, q, u\}$ is a copy of $F_5$ whose $\delta$-sum would be $\ge 1 + 1 + 1 = 3 > 1$.
+
+Dropping uncharged ordered $(+, -)$-bowties (which contribute $\le 0$) and pairing each unordered $(+, +)$-bowtie (which contributes $2xy$ across its two orderings) with its four uniquely charged $(+, -)$-bowties gives
+\begin{align*}
+  \sum_{\substack{(v_0; S_1, S_2) \\ \delta(v_0, S_1) > 0}} \delta(v_0, S_1)\,\delta(v_0, S_2)
+  &\le \sum_{\substack{\{e_1, e_2\} \text{ bowtie} \\ x = \delta(e_1) \ge 1,\; y = \delta(e_2) \ge 1}} \Bigl(2xy + 2x(1 - x - y) + 2y(1 - x - y)\Bigr) \\
+  &= -2 \sum \bigl(x(x - 1) + y(y - 1) + xy\bigr) \le 0.
+\end{align*}
+Now suppose $x \in \Delta(\mathcal{G}_5(F_5, 3k+2))$ satisfies $M_{\sigma_1, 3}(x)(d_w - M) = 0$ with $M = k + \varepsilon > k$ ($\varepsilon > 0$). For each $i > k$, Row~$i$ reads $\sum_j M_{i,j}(x)(j - k) = \varepsilon\, p_x(w = i)$. Multiplying by $i - k > 0$ and summing over all $i > k$ yields
+\begin{align*}
+  0 &\ge \frac{1}{30}\,\E_{G \sim x}\!\left[\sum_{\substack{(v_0; S_1, S_2) \\ \delta(v_0, S_1) > 0}} \delta(v_0, S_1)\,\delta(v_0, S_2)\right] \\
+    &= \sum_{i > k}\sum_j (i - k)(j - k) M_{i, j}(x)
+     = \varepsilon \sum_{i > k} (i - k) p_x(w = i) \ge \varepsilon^2 > 0,
+\end{align*}
+since $\sum_{i > k}(i - k) p_x(w = i) \ge \sum_i (i - k) p_x(w = i) = \varepsilon$. Contradiction.
+
+\medskip\noindent\textbf{Part (b).} For $(K_4^{(3)}, 6)$ at Order~$5$, $|\mathcal{G}_5(K_4^{(3)}, 6)| = 352$ (over $\{0, 1, 2\}$) and there are five non-trivial flag-algebra moment blocks: \texttt{s1\_m3} ($3 \times 3$), \texttt{s2\_m3} ($3 \times 3$, even parity), and \texttt{s3\_m4\_c0}, \texttt{s3\_m4\_c1}, \texttt{s3\_m4\_c2} ($26 \times 26$, $23 \times 23$, $17 \times 17$). In \texttt{verify\_barrier.py} (Suite~6b) we list an explicit $32$-graph rational distribution $x \in \Delta(\mathcal{G}_5(K_4^{(3)}, 6))$ with common denominator $300{,}000$ and verify in exact \texttt{fractions.Fraction} arithmetic that $\sum_G x_G = 1$, $\dens(x) = 101/100$, $p_x(w=2) = 109/1875$, $p_x(w=0) = 361/7500$ (so $p_x(w=0)/p_x(w=2) = 361/436 \approx 0.8280 > 1/2$), $M_{\sigma_1,3}(x)(d_w - 101/100) = (0, 0, 0)$ identically, and all five moment matrices are positive semidefinite via exact rational pivoted $LDL^T$ elimination (with ranks $2/3, 3/3, 26/26, 23/23, 17/17$).
+
+\medskip\noindent\textbf{Part (c).} Let $x = (1 - \gamma_+ - \gamma_- - \lambda_2 - \beta)\mathbf{e}_{G_0} + \gamma_+ \mathbf{e}_{G_1} + \gamma_- \mathbf{e}_{G_{-1}} + \lambda_2 \mathbf{e}_{G_2} + \beta y$ be supported on $\{k-1, k, k+1\}$-weighted $N$-graphs ($N \ge 5$) with $\dens(x) = M = k + \varepsilon > k$ and $p_x(w = k-1) > 0$. Row~$k-1$ of $M_{\sigma_1, 3}(x)(d_w - M) = 0$ reads
+\[
+  M_{k-1, k+1}(x) - M_{k-1, k-1}(x) = \varepsilon\, p_x(w = k-1) > 0.
+\]
+Since $G_0, G_1, G_2$ contain no weight-$(k-1)$ edges and $G_{-1}$ contains only one weight-$(k-1)$ edge (and no weight-$(k+1)$ edges), we have $M_{k-1, k-1}(G) = M_{k-1, k+1}(G) = 0$ for every $G \in \{G_0, G_1, G_{-1}, G_2\}$. Hence
+\[
+  \beta\bigl(M_{k-1, k+1}(y) - M_{k-1, k-1}(y)\bigr) = \varepsilon\, p_x(w = k-1) > 0,
+\]
+forcing $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. However, for any step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(t)$ from Theorem~\ref{thm:general-barrier} (with $t < \frac{1}{s+k_0} \le \frac{1}{3}$), every vertex $v \in D$ or $v \in U \setminus e_0$ has $d_{k+1}(v) = 0 < d_{k-1}(v)$, while every vertex $v \in e_0$ has $d_{k+1}(v) = 2t^2 < 2t - t^2 \le d_{k-1}(v)$ (since $3t^2 < 2t$ for $t < 2/3$). Therefore
+\[
+  M_{k-1, k+1}(W) - M_{k-1, k-1}(W) = \int d_{k-1}(v)\bigl(d_{k+1}(v) - d_{k-1}(v)\bigr)\,dv < 0
+\]
+strictly for every component $W$ of $x^{\mathrm{int}}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:stationarity}(a) is a statement about the Order-$5$ \emph{stationary flag-algebra relaxation} for $(F_5, 3k+2)$: it rules out any universal stationary barrier for $(F_5, 3k+2)$, explaining why the survival of $(K_4^{(3)}, 6)$ at Order~$5$ hinges on the admissibility of the bowtie $G_2$ (which contains an $F_5$ of weight $3k+2$ and is therefore forbidden for $F_5$). Note that naive vertex cloning does not preserve $(F_5, 3k+2)$-freeness when a graph contains a $K_4^{(3)-}$ of weight $\ge 3k+2$, so Theorem~\ref{thm:stationarity}(a) does not by itself yield a cloning proof of~\eqref{eq:jlm-f5}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:peeling}: \texorpdfstring{$2$}{2}-Active Pair-Peeling for \texorpdfstring{$(K_4^{(3)}, 6)$}{(K4(3), 6)}}\label{sec:peeling}
+
+We first recall the elementary alphabet reduction: in any $(K_4^{(3)}, 6)$-free weighted $3$-graph on $n$ vertices, no two edges of weight $\ge 3$ can share two vertices (their union would be a $4$-set of weight $\ge 6$), so edges of weight $\ge 3$ form a linear $3$-graph of size at most $\frac{1}{3}\binom{n}{2} = O(n^2)$. Zeroing them loses $O(n^2) = o(n^3)$ weight, giving $\pi_{\N}(K_4^{(3)}, 6) = \pi_{\{0,1,2\}}(K_4^{(3)}, 6)$.
+
+For $w : \binom{[n]}{3} \to \{0, 1, 2\}$, setting $A = w^{-1}(2)$ and $B = w^{-1}(0)$ gives $w = 1 + \one_A - \one_B$. A $4$-set $S$ satisfies $\sum_{e \in \binom{S}{3}} w(e) = 4 + |A|_S - |B|_S \le 5$ if and only if $|A|_S - |B|_S \le 1$, which (since $A \cap B = \emptyset$) is equivalent to: (i) $A$ is $K_4^{(3)-}$-free ($|A|_S \le 2$), and (ii) every $4$-set $S$ with $|A|_S = 2$ has $|B|_S \ge 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:peeling}]
+For any subhypergraph $A' \subseteq A$, let $S(A') := \{p \in \binom{[n]}{2} : d_{A'}(p) > 0\}$ be its set of active pairs, where $d_{A'}(p) = |\{e \in A' : p \subset e\}|$. Since $A'$ is $K_4^{(3)-}$-free, no $4$-set contains three edges of $A'$, so the number of $4$-sets containing two edges of $A'$ is exactly
+\[
+  N_2(A') = \sum_{p \in S(A')} \binom{d_{A'}(p)}{2}.
+\]
+Each such $4$-set contains at least one edge $f = \{a, b, c\} \in B$. For $f = \{a, b, c\} \in B$, let $X_1 = N_{A'}(ab)$, $X_2 = N_{A'}(ac)$, $X_3 = N_{A'}(bc)$ (note $c \notin X_1$, $b \notin X_2$, $a \notin X_3$ because $A' \cap B = \emptyset$). Since $A'$ is $K_4^{(3)-}$-free, $X_1 \cap X_2 \cap X_3 = \emptyset$, so the number of $4$-sets $\{a, b, c, x\}$ ($x \notin f$) containing two edges of $A'$ is
+\[
+  \operatorname{hits}_{A'}(f) = |X_1 \cap X_2| + |X_1 \cap X_3| + |X_2 \cap X_3|.
+\]
+If $f$ contains at most one pair in $S(A')$, then at least two of $X_1, X_2, X_3$ are empty and $\operatorname{hits}_{A'}(f) = 0$. If $f$ contains two or three pairs in $S(A')$, then every vertex $x$ belongs to at most two of $X_1, X_2, X_3$, so pointwise $\one_{X_1 \cap X_2} + \one_{X_1 \cap X_3} + \one_{X_2 \cap X_3} \le \frac{1}{2}(\one_{X_1} + \one_{X_2} + \one_{X_3})$, whence
+\[
+  2\operatorname{hits}_{A'}(f) \le d_{A'}(ab) + d_{A'}(ac) + d_{A'}(bc).
+\]
+Let $d_B^{(2+)}(p; S)$ be the number of edges $f \in B$ containing $p$ and at least one other pair in $S$. Summing over $f \in B$ gives
+\[
+  \sum_{p \in S(A')} d_{A'}(p)\bigl(d_{A'}(p) - 1\bigr)
+  = 2 N_2(A')
+  \le 2 \sum_{f \in B} \operatorname{hits}_{A'}(f)
+  \le \sum_{p \in S(A')} d_{A'}(p)\, d_B^{(2+)}(p; S(A')).
+\]
+Hence whenever $A' \neq \emptyset$, there exists $p \in S(A')$ with $d_{A'}(p) \le d_B^{(2+)}(p; S(A')) + 1$.
+
+Now iteratively peel: starting from $A' = A$, while $A' \neq \emptyset$ choose such a pair $p \in S(A')$ and delete from $A'$ all $d_{A'}(p)$ edges containing $p$. The active pair sets $S(A')$ are nested decreasing, so each pair $p \in \binom{[n]}{2}$ is peeled at most once, and each edge $f = \{q_1, q_2, q_3\} \in B$ contributes to $d_B^{(2+)}(p; S(A'))$ at most \emph{twice}---when its first and second pairs are peeled, and never when its third pair is peeled (since only one active pair of $f$ remains). Summing the deleted edges over all steps yields
+\[
+  |A| \le \sum_{p \in \binom{[n]}{2}} 1 + \sum_{f \in B} 2 = 2|B| + \binom{n}{2}.
+\]
+Therefore $|A| - |B| \le \frac{1}{2}|A| + \frac{1}{2}\binom{n}{2} \le \frac{1}{2}\ex(n, K_4^{(3)-}) + \frac{1}{2}\binom{n}{2}$, and dividing by $\binom{n}{3}$ gives $\pi_{\N}(K_4^{(3)}, 6) \le 1 + \frac{1}{2}\pi(K_4^{(3)-})$.
+\end{proof}
+
+\section{Zero-Float Exact Rational Verification and Open Problems}\label{sec:verify}
+
+The accompanying self-contained script \texttt{verify\_barrier.py} (Python~3 standard library only, zero floating-point arithmetic in any assertion) certifies six verification suites in under $10$ seconds using exact \texttt{fractions.Fraction} arithmetic and pivoted rational $LDL^T$ decomposition; Table~\ref{tab:verify} summarizes the verified benchmarks.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Suite & Instance \& Order & Exact Rational Check & Outcome \\
+\midrule
+1 & $12$ hypergraph families & Exhaustive $4^{v(F)}$ check of $(\star_1)$ and $(\star_2)$ & PASS \\
+2 & $(K_4^{(3)}, 6)$, Order $5$ ($352$ graphs) & All $5$ blocks PSD, $C_{\max} = \frac{132032320000}{250966707}$, $c \in \{\frac{1}{2}, \frac{99}{100}\}$ & $\dens > 1$ \\
+3 & $(F_5, 5)$, Order $5$ ($199$ graphs) & All $5$ blocks PSD, $W_{\tilde{F}}^{(b)}(t)$ $(F_5,5)$-free, $c \in \{\frac{1}{2}, \frac{99}{100}\}$ & $\dens > 1$ \\
+4 & Order-$6$ (\texttt{s0\_m3}, \texttt{s2\_m4}) & $C_0 = \frac{2500}{9}$; $k_0=1$ needs $2$-pt Vandermonde $\{\frac{1}{20}, \frac{1}{10}\}$ & $\dens > 1$ \\
+5 & $k = 2$: $(K_4^{(3)}, 10)$ \& $(F_5, 8)$ & Full alphabet $\{0..9\}$ ($71$ graphs, $10\times 10$), $C_\sigma = \frac{3077500}{14127}$ & $\dens > 2$ \\
+6 & Order-$5$ dichotomy \& peeling & All $220$ $(F_5,5)$ graphs $\le 0$; $32$-graph $(K_4^{(3)},6)$ witness & $M = \frac{101}{100}$ \\
+\bottomrule
+\end{tabular}
+\caption{Summary of zero-float exact rational checks executed by \texttt{verify\_barrier.py}.}\label{tab:verify}
+\end{table}
+
+We conclude with two sharp open problems highlighted by our results.
+
+\begin{problem}[Universal Stationary Flag-Algebra Barrier for $(K_4^{(3)}, 4k+2)$]
+Does the Order-$N$ flag-algebra SDP for $\pi_{\N}(K_4^{(3)}, 4k+2)$ ($k \ge 1$) augmented with exact vertex-degree stationarity $\Var_v(d_w(v)) = 0$ (and more strongly, all $1$-flag stationarity equations $\llbracket H\cdot (d_w - M) \rrbracket_{\sigma_1} = 0$ for $H \in \mathcal{F}(\sigma_1, N - 2)$) still satisfy $\SDP_N^{\mathrm{stat}} > k$ for every fixed $N \ge 5$? By Theorem~\ref{thm:stationarity}(c), any proof supported on $\{k-1, k, k+1\}$-weighted $N$-graphs must move beyond mixing $G_0, G_1, G_2, G_{-1}$ with the hypergraphons $W_{\tilde{F}}^{(b)}(t)$, and in fact requires components with $M_{k-1, k+1} > M_{k-1, k-1}$.
+\end{problem}
+
+\begin{problem}[Sparse-Regime Stability for $(K_4^{(3)}, 6)$]
+Can one prove that $|A| \le |B| + o(n^3)$ for every $(K_4^{(3)}, 6)$-free $\{0,1,2\}$-weighted $3$-graph $(A, B)$ under an \emph{additional} sparsity assumption $p(A) \le \varepsilon_0$ (for example, by tightening Theorem~\ref{thm:peeling}'s pair-peeling constant from $1/2$ to $1$ in the sparse regime)? Paired with a finite-order flag-algebra certificate ruling out $\dens \ge 1$ on the complementary dense regime $p(A) \ge \varepsilon_0$, any such sparse-regime theorem would resolve Conjecture~1 of~\cite{JLM2026} for $\pi_{\N}(K_4^{(3)}, 6) = 1$.
+\end{problem}
+
+\begin{thebibliography}{99}
+
+\bibitem{BLPV2026}
+J.~Balogh, B.~Lidick\'y, F.~Pfender, and J.~Volec,
+\emph{The Tur\'an density of $K_4^-$ is $2/7$},
+preprint, \texttt{hexagon:2612.00285v2} (December 2026).
+
+\bibitem{BRST2020}
+G.~Blekherman, A.~Raymond, M.~Singh, and R.~R.~Thomas,
+\emph{Simple graph density inequalities with no sum of squares proofs},
+Combinatorica \textbf{40} (2020), 455--471.
+
+\bibitem{BRW2024}
+G.~Blekherman, A.~Raymond, and F.~Wei,
+\emph{Undecidability of polynomial inequalities in weighted graph homomorphism densities},
+Forum of Mathematics, Sigma \textbf{12} (2024), e40.
+
+\bibitem{BondyTuza}
+J.~A.~Bondy and Zs.~Tuza,
+\emph{A weighted generalization of Tur\'an's theorem},
+J.~Graph Theory \textbf{25} (1997), 267--275.
+
+\bibitem{deCaen1983}
+D.~de~Caen,
+\emph{Extension of a theorem of Moon and Moser on complete subgraphs},
+Ars Combin. \textbf{16} (1983), 5--10.
+
+\bibitem{FurediKundgen}
+Z.~F\"uredi and A.~K\"undgen,
+\emph{Tur\'an problems for integer-weighted graphs},
+J.~Graph Theory \textbf{40} (2002), 195--225.
+
+\bibitem{HatamiNorine2011}
+H.~Hatami and S.~Norine,
+\emph{Undecidability of linear inequalities in graph homomorphism densities},
+J.~Amer.~Math.~Soc.~\textbf{24} (2011), 547--565.
+
+\bibitem{JLM2026}
+D.~James, B.~Lidick\'y, and D.~Mubayi,
+\emph{Weighted Tur\'an densities for hypergraphs},
+preprint, \texttt{arXiv:2610.39085} (October 2026).
+
+\bibitem{Razborov2007}
+A.~A.~Razborov,
+\emph{Flag algebras},
+J.~Symbolic Logic \textbf{72} (2007), 1239--1282.
+
+\end{thebibliography}
+
+\end{document}
