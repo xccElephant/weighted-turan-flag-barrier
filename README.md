@@ -28,20 +28,23 @@ Following James, Lidický, and Mubayi (`arXiv:2610.39085`), a weighted $3$-graph
 
 - `paper/main.tex` — Standalone LaTeX manuscript.
 - `paper/main.pdf` — Compiled PDF (11 pages).
-- `verify_barrier.py` — Self-contained zero-float exact rational verifier (Python 3 standard library only; `fractions.Fraction` and exact pivoted rational $LDL^T$).
+- `verify_barrier.py` — Self-contained zero-float exact rational verifier (Python 3 standard library only; `fractions.Fraction`, exact pivoted rational $LDL^T$, and zero `assert`-only checks).
+- `SHA256SUMS.txt` — SHA-256 integrity manifest covering all release files.
 - `CITATION.cff` — Machine-readable citation metadata.
 - `LICENSE` — MIT License.
 - `RELEASE-GUIDE.md` — Packaging and submission checklist for GitHub, Zenodo, aiXiv, Hexagon, and journals.
 
 ## Verification
 
-Requires only Python 3.8+ (zero external packages):
+Requires only Python 3.8+ (zero external packages, zero floating-point operations in any verification check, and zero `assert`-only checks):
 
 ```bash
-python3 verify_barrier.py
+sha256sum -c SHA256SUMS.txt
+python3 -I verify_barrier.py
+python3 -O verify_barrier.py
 ```
 
-All six exact rational verification suites complete in under 10 seconds with zero floating-point arithmetic used in any assertion:
+All six exact rational verification suites complete in under 10 seconds with zero floating-point arithmetic used in any verification check (and every check unconditionally enforced under both `python3 -I` and `python3 -O`):
 
 - **Suite 1:** Exhaustive $4^{v(F)}$ check of Condition $(\star_1)$ and $(\star_2)$ on 12 hypergraph families.
 - **Suite 2:** Order-5 exact rational Theorem 1.1 check for $(K_4^{(3)}, 6)$ across all 5 blocks ($352$ graphs), including $c \in \{1/2, 99/100\}$.

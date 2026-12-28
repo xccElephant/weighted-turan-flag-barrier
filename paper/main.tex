@@ -45,7 +45,7 @@
   \small ORCID: \href{https://orcid.org/0009-0000-3310-5528}{0009-0000-3310-5528}
 }
 
-\date{December 10, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \maketitle
@@ -145,7 +145,7 @@ A natural objection from flag-algebra practice is that tight Tur\'an proofs rare
   \[
     x = (1 - \gamma_+ - \gamma_- - \lambda_2 - \beta)\mathbf{e}_{G_0} + \gamma_+ \mathbf{e}_{G_1} + \gamma_- \mathbf{e}_{G_{-1}} + \lambda_2 \mathbf{e}_{G_2} + \beta y
   \]
-  with $\beta \ge 0$, $y$ supported on $\{k-1, k, k+1\}$-weighted $N$-graphs, $\dens(x) = k + \varepsilon > k$, and $p_x(w = k-1) > 0$, can satisfy $M_{\sigma_1,3}(x)(d_w - M) = 0$ only if $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. Since every step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(t)$ of Theorem~\ref{thm:general-barrier} satisfies $M_{k-1, k+1}(W) < M_{k-1, k-1}(W)$, adding $G_2$ and $G_{-1}$ to Theorem~\ref{thm:general-barrier} provably cannot achieve $\Var_v(d_w(v)) = 0$ at any order $N \ge 5$.
+  with $\beta \ge 0$, $y$ supported on $\{k-1, k, k+1\}$-weighted $N$-graphs, $\dens(x) = k + \varepsilon > k$, and $p_x(w = k-1) > 0$, can satisfy $M_{\sigma_1,3}(x)(d_w - M) = 0$ only if $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. Since every step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(\tau)$ of Theorem~\ref{thm:general-barrier} satisfies $M_{k-1, k+1}(W) < M_{k-1, k-1}(W)$, adding $G_2$ and $G_{-1}$ to Theorem~\ref{thm:general-barrier} provably cannot achieve $\Var_v(d_w(v)) = 0$ at any order $N \ge 5$.
 \end{enumerate}
 \end{theorem}
 
@@ -166,9 +166,9 @@ Substituting de Caen's elementary upper bound $\pi(K_4^{(3)-}) \le 1/3$~\cite{de
 \section{Proof of Theorem~\ref{thm:general-barrier} and Proposition~\ref{prop:families}}\label{sec:barrier}
 
 \begin{proof}[Proof of Theorem~\ref{thm:general-barrier}]
-Fix $k \ge 1$, a $3$-graph $F$ with $e(F) \ge 2$ satisfying~\eqref{eq:star-k}, and an integer $N \ge \max(4, v(F))$. Set $t = k\cdot e(F) + 2$, and let $w_{\mathrm{low}} = k - 1$ if $F$ satisfies $(\star_1)$ and $w_{\mathrm{low}} = 0$ otherwise (note that $w_{\mathrm{low}} = k - 1 = 0$ when $k = 1$). Let $G_0 \in \mathcal{G}_N(F, t)$ be the constant-$k$ weighted $3$-graph on $N$ vertices, and let $G_1 \in \mathcal{G}_N(F, t)$ be the unique weighted $3$-graph on $N$ vertices with one edge of weight $k+1$ and all other $\binom{N}{3} - 1$ edges of weight $k$. Both $G_0$ and $G_1$ are $(F, t)$-free because any copy of $F$ in $G_1$ uses the unique weight-$(k+1)$ edge at most once, so its weight is at most $k\cdot e(F) + 1 < t$.
+Fix $k \ge 1$, a $3$-graph $F$ with $e(F) \ge 2$ satisfying~\eqref{eq:star-k}, and an integer $N \ge \max(4, v(F))$. Set $T := k\cdot e(F) + 2$, and let $w_{\mathrm{low}} = k - 1$ if $F$ satisfies $(\star_1)$ and $w_{\mathrm{low}} = 0$ otherwise (note that $w_{\mathrm{low}} = k - 1 = 0$ when $k = 1$). Let $G_0 \in \mathcal{G}_N(F, T)$ be the constant-$k$ weighted $3$-graph on $N$ vertices, and let $G_1 \in \mathcal{G}_N(F, T)$ be the unique weighted $3$-graph on $N$ vertices with one edge of weight $k+1$ and all other $\binom{N}{3} - 1$ edges of weight $k$. Both $G_0$ and $G_1$ are $(F, T)$-free because any copy of $F$ in $G_1$ uses the unique weight-$(k+1)$ edge at most once, so its weight is at most $k\cdot e(F) + 1 < T$.
 
-We work in the full admissible alphabet $\{0, 1, \dots, t-1\}$. Every distribution we construct will be supported solely on $\{w_{\mathrm{low}}, k, k+1\}$-weighted $N$-graphs; embedding such a distribution into $\Delta(\mathcal{G}_N(F, t))$ simply zero-pads all rows and columns of $M_{\sigma, m}$ corresponding to flags containing weights outside $\{w_{\mathrm{low}}, k, k+1\}$ and sets $M_{\sigma, m} = 0 \succeq 0$ for every type $\sigma$ containing a weight outside $\{w_{\mathrm{low}}, k, k+1\}$, preserving positive semidefiniteness identically.
+We work in the full admissible alphabet $\{0, 1, \dots, T-1\}$. Every distribution we construct will be supported solely on $\{w_{\mathrm{low}}, k, k+1\}$-weighted $N$-graphs; embedding such a distribution into $\Delta(\mathcal{G}_N(F, T))$ simply zero-pads all rows and columns of $M_{\sigma, m}$ corresponding to flags containing weights outside $\{w_{\mathrm{low}}, k, k+1\}$ and sets $M_{\sigma, m} = 0 \succeq 0$ for every type $\sigma$ containing a weight outside $\{w_{\mathrm{low}}, k, k+1\}$, preserving positive semidefiniteness identically.
 
 \medskip\noindent\textbf{Step 1: Moment matrices of $G_0$ and $G_1$.}
 Fix an admissible type $\sigma$ of size $s = |\sigma| \ge 0$ and a flag size $m = s + r$ ($r \ge 1$) with $2m - s \le N$. Write $F_{\mathbf{k}} \in \mathcal{F}(\sigma, m)$ for the flag in which every edge outside $\sigma$ has weight $k$, and $\mathcal{F}_1(\sigma, m)$ for the set of flags on $\sigma$ of size $m$ having exactly one edge outside $\sigma$ of weight $k+1$ and all other edges outside $\sigma$ of weight $k$.
@@ -187,32 +187,32 @@ Fix an admissible type $\sigma$ of size $s = |\sigma| \ge 0$ and a flag size $m 
 \end{itemize}
 
 \medskip\noindent\textbf{Step 2: Step-function hypergraphons and Vandermonde staircase.}
-Fix any Case-2 pair $(\sigma, m)$ ($|\sigma| = s$, $r = m - s \ge 1$, $2m - s \le N$) and any flag $\tilde{F} \in \mathcal{F}_1(\sigma, m)$. Let $e_0$ be the unique weight-$(k+1)$ edge of $\tilde{F}$, and set $k_0 := |e_0 \setminus \sigma| \in \{1, 2, 3\}$. For any $t \in \bigl(0, \frac{1}{s + k_0}\bigr)$, define two step-function weighted hypergraphons $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ on $s + k_0 + 1$ parts $U \cup \{D\}$, where $U = \{V_0, \dots, V_{s-1}, A_1, \dots, A_{k_0}\}$ consists of $s + k_0$ parts of measure $t$ each and $D$ has measure $1 - (s + k_0)t > 0$, by assigning weights to triples of parts as follows:
+Fix any Case-2 pair $(\sigma, m)$ ($|\sigma| = s$, $r = m - s \ge 1$, $2m - s \le N$) and any flag $\tilde{F} \in \mathcal{F}_1(\sigma, m)$. Let $e_0$ be the unique weight-$(k+1)$ edge of $\tilde{F}$, and set $k_0 := |e_0 \setminus \sigma| \in \{1, 2, 3\}$. For any $\tau \in \bigl(0, \frac{1}{s + k_0}\bigr)$, define two step-function weighted hypergraphons $W_{\tilde{F}}^{(1)}(\tau)$ and $W_{\tilde{F}}^{(0)}(\tau)$ on $s + k_0 + 1$ parts $U \cup \{D\}$, where $U = \{V_0, \dots, V_{s-1}, A_1, \dots, A_{k_0}\}$ consists of $s + k_0$ parts of measure $\tau$ each and $D$ has measure $1 - (s + k_0)\tau > 0$, by assigning weights to triples of parts as follows:
 \begin{enumerate}[nosep,leftmargin=1.8em]
   \item Any triple containing at least two vertices in the same part of $U$ (including triples with two vertices in some $u \in U$ and one vertex in $D$) receives weight $w_{\mathrm{low}}$.
-  \item In $W_{\tilde{F}}^{(1)}(t)$, the unique cross triple of three distinct parts in $U$ corresponding to $e_0$ receives weight $k + 1$; in $W_{\tilde{F}}^{(0)}(t)$, it receives weight $k$.
+  \item In $W_{\tilde{F}}^{(1)}(\tau)$, the unique cross triple of three distinct parts in $U$ corresponding to $e_0$ receives weight $k + 1$; in $W_{\tilde{F}}^{(0)}(\tau)$, it receives weight $k$.
   \item Every other triple (in particular, every triple with at least two vertices in $D$, every triple with one vertex in $D$ and two vertices in distinct parts of $U$, and every other cross triple of distinct parts in $U$) receives weight $k$.
 \end{enumerate}
 
-We verify that both $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ are $(F, t)$-free. For $W_{\tilde{F}}^{(0)}(t)$ every edge has weight $\le k$, so every copy of $F$ has weight $\le k\cdot e(F) < t$. For $W_{\tilde{F}}^{(1)}(t)$, let $\phi : V(F) \to U \cup \{D\}$ be any map (allowing distinct vertices of $F$ to share a part), and write $e_0 = \{u_1, u_2, u_3\} \subseteq U$ and $C_i := \phi^{-1}(u_i)$ for $i \in \{1, 2, 3\}$. The edges of $F$ receiving weight $k + 1$ are precisely those counted by $e_F(C_1, C_2, C_3)$, while every edge counted by $b_F(C_1, C_2, C_3)$ contains at least two vertices in some part $u_i \in U$ and therefore receives weight $w_{\mathrm{low}}$ (regardless of where its third vertex maps). Every remaining edge receives weight at most $k$. Hence the total weight of $\phi(F)$ is at most
+We verify that both $W_{\tilde{F}}^{(1)}(\tau)$ and $W_{\tilde{F}}^{(0)}(\tau)$ are $(F, T)$-free. For $W_{\tilde{F}}^{(0)}(\tau)$ every edge has weight $\le k$, so every copy of $F$ has weight $\le k\cdot e(F) < T$. For $W_{\tilde{F}}^{(1)}(\tau)$, let $\phi : V(F) \to U \cup \{D\}$ be any map (allowing distinct vertices of $F$ to share a part), and write $e_0 = \{u_1, u_2, u_3\} \subseteq U$ and $C_i := \phi^{-1}(u_i)$ for $i \in \{1, 2, 3\}$. The edges of $F$ receiving weight $k + 1$ are precisely those counted by $e_F(C_1, C_2, C_3)$, while every edge counted by $b_F(C_1, C_2, C_3)$ contains at least two vertices in some part $u_i \in U$ and therefore receives weight $w_{\mathrm{low}}$ (regardless of where its third vertex maps). Every remaining edge receives weight at most $k$. Hence the total weight of $\phi(F)$ is at most
 \[
-  k\cdot e(F) + e_F(C_1, C_2, C_3) - (k - w_{\mathrm{low}})\, b_F(C_1, C_2, C_3) \le k\cdot e(F) + 1 < t
+  k\cdot e(F) + e_F(C_1, C_2, C_3) - (k - w_{\mathrm{low}})\, b_F(C_1, C_2, C_3) \le k\cdot e(F) + 1 < T
 \]
-by Condition~\eqref{eq:star-k} (with $k - w_{\mathrm{low}} = 1$ under $(\star_1)$ and $k - w_{\mathrm{low}} = k$ under $(\star_k)$). Therefore, the induced $N$-vertex subgraph distributions of $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ belong to $\Delta(\mathcal{G}_N(F, t))$ and satisfy $M_{\tau, \ell} \succeq 0$ for all admissible $(\tau, \ell)$.
+by Condition~\eqref{eq:star-k} (with $k - w_{\mathrm{low}} = 1$ under $(\star_1)$ and $k - w_{\mathrm{low}} = k$ under $(\star_k)$). Therefore, the induced $N$-vertex subgraph distributions of $W_{\tilde{F}}^{(1)}(\tau)$ and $W_{\tilde{F}}^{(0)}(\tau)$ belong to $\Delta(\mathcal{G}_N(F, T))$ and satisfy $M_{\sigma', \ell} \succeq 0$ for all admissible $(\sigma', \ell)$.
 
-Now fix the single ordered canonical embedding cell $\theta_0 \in V_0 \times \dots \times V_{s-1}$, which has measure $t^s > 0$ and induces the all-$k$ type $\sigma$ in both $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ (since $V_0, \dots, V_{s-1}$ are distinct parts of $U$ and $k_0 = |e_0 \setminus \sigma| \ge 1$). Let $\mathbf{q}^{(b)}(t) \in \R^{\mathcal{F}(\sigma, m)}$ be the conditional flag-density vector of $W_{\tilde{F}}^{(b)}(t)$ given $\theta_0$. By the identity $\frac{1}{2}(\mathbf{q}^{(1)}\mathbf{q}^{(1)T} + \mathbf{q}^{(0)}\mathbf{q}^{(0)T}) \succeq \frac{1}{4}(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})^T$ and dropping the remaining nonnegative cells $\theta \notin \theta_0$, we obtain
+Now fix the single ordered canonical embedding cell $\theta_0 \in V_0 \times \dots \times V_{s-1}$, which has measure $\tau^s > 0$ and induces the all-$k$ type $\sigma$ in both $W_{\tilde{F}}^{(1)}(\tau)$ and $W_{\tilde{F}}^{(0)}(\tau)$ (since $V_0, \dots, V_{s-1}$ are distinct parts of $U$ and $k_0 = |e_0 \setminus \sigma| \ge 1$). Let $\mathbf{q}^{(b)}(\tau) \in \R^{\mathcal{F}(\sigma, m)}$ be the conditional flag-density vector of $W_{\tilde{F}}^{(b)}(\tau)$ given $\theta_0$. By the identity $\frac{1}{2}(\mathbf{q}^{(1)}\mathbf{q}^{(1)T} + \mathbf{q}^{(0)}\mathbf{q}^{(0)T}) \succeq \frac{1}{4}(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})(\mathbf{q}^{(1)} - \mathbf{q}^{(0)})^T$ and dropping the remaining nonnegative cells $\theta \notin \theta_0$, we obtain
 \begin{equation}\label{eq:cell-psd}
-  \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(1)}(t)\bigr) + \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(0)}(t)\bigr)
-  \succeq \frac{t^s}{4}\, \Delta_{\tilde{F}}(t)\, \Delta_{\tilde{F}}(t)^T,
-  \qquad \Delta_{\tilde{F}}(t) := \mathbf{q}^{(1)}(t) - \mathbf{q}^{(0)}(t).
+  \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(1)}(\tau)\bigr) + \frac{1}{2} M_{\sigma, m}\bigl(W_{\tilde{F}}^{(0)}(\tau)\bigr)
+  \succeq \frac{\tau^s}{4}\, \Delta_{\tilde{F}}(\tau)\, \Delta_{\tilde{F}}(\tau)^T,
+  \qquad \Delta_{\tilde{F}}(\tau) := \mathbf{q}^{(1)}(\tau) - \mathbf{q}^{(0)}(\tau).
 \end{equation}
-For a random $r$-tuple $T = (p_1, \dots, p_r) \in (U \cup \{D\})^r$ of unlabeled vertex parts, $W_{\tilde{F}}^{(1)}(t)$ and $W_{\tilde{F}}^{(0)}(t)$ induce the exact same flag unless $T$ hits every part $A_1, \dots, A_{k_0}$. Every contributing tuple $T$ has probability $t^{|T^{-1}(U)|}(1 - (s+k_0)t)^{|T^{-1}(D)|}$ divisible by $t^{k_0}$ and of degree $\le r$ in $t$. The unique minimum-degree contribution $t^{k_0}$ arises precisely from the $\frac{r!}{(r-k_0)!}$ tuples $T$ hitting each of $A_1, \dots, A_{k_0}$ once and placing all remaining $r - k_0$ vertices in $D$. For every such tuple, all $s + k_0$ vertices in $U$ occupy distinct parts, so no triple repeats a part in $U$; hence $W_{\tilde{F}}^{(1)}(t)$ induces $\tilde{F}$ and $W_{\tilde{F}}^{(0)}(t)$ induces $F_{\mathbf{k}}$. Thus
+For a random $r$-tuple $\mathbf{p} = (p_1, \dots, p_r) \in (U \cup \{D\})^r$ of unlabeled vertex parts (viewed as a map $[r] \to U \cup \{D\}$), $W_{\tilde{F}}^{(1)}(\tau)$ and $W_{\tilde{F}}^{(0)}(\tau)$ induce the exact same flag unless $\mathbf{p}$ hits every part $A_1, \dots, A_{k_0}$. Every contributing tuple $\mathbf{p}$ has probability $\tau^{|\mathbf{p}^{-1}(U)|}(1 - (s+k_0)\tau)^{|\mathbf{p}^{-1}(D)|}$ divisible by $\tau^{k_0}$ and of degree $\le r$ in $\tau$. The unique minimum-degree contribution $\tau^{k_0}$ arises precisely from the $\frac{r!}{(r-k_0)!}$ tuples $\mathbf{p}$ hitting each of $A_1, \dots, A_{k_0}$ once and placing all remaining $r - k_0$ vertices in $D$. For every such tuple, all $s + k_0$ vertices in $U$ occupy distinct parts, so no triple repeats a part in $U$; hence $W_{\tilde{F}}^{(1)}(\tau)$ induces $\tilde{F}$ and $W_{\tilde{F}}^{(0)}(\tau)$ induces $F_{\mathbf{k}}$. Thus
 \[
-  \Delta_{\tilde{F}}(t) = \frac{r!}{(r - k_0)!}\, (\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}})\, t^{k_0} + \sum_{j = k_0 + 1}^{r} \mathbf{u}_j\, t^j.
+  \Delta_{\tilde{F}}(\tau) = \frac{r!}{(r - k_0)!}\, (\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}})\, \tau^{k_0} + \sum_{j = k_0 + 1}^{r} \mathbf{u}_j\, \tau^j.
 \]
-Choosing $r - k_0 + 1$ distinct values $t_1, \dots, t_{r-k_0+1} \in \bigl(0, \frac{1}{s+k_0}\bigr)$, Vandermonde invertibility implies $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \operatorname{span}\{\Delta_{\tilde{F}}(t_\ell) : 1 \le \ell \le r - k_0 + 1\}$.
+Choosing $r - k_0 + 1$ distinct values $\tau_1, \dots, \tau_{r-k_0+1} \in \bigl(0, \frac{1}{s+k_0}\bigr)$, Vandermonde invertibility implies $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \operatorname{span}\{\Delta_{\tilde{F}}(\tau_\ell) : 1 \le \ell \le r - k_0 + 1\}$.
 
-Let $x^{\mathrm{int}} \in \Delta(\mathcal{G}_N(F, t))$ be the uniform average of $\frac{1}{2}(W_{\tilde{F}}^{(1)}(t_\ell) + W_{\tilde{F}}^{(0)}(t_\ell))$ over all Case-2 pairs $(\sigma, m)$ with $2m - |\sigma| \le N$, all $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and all $\ell \in \{1, \dots, r - k_0 + 1\}$. Since $\Range(\sum A_i) = \sum \Range(A_i)$ for PSD matrices, \eqref{eq:cell-psd} yields $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \Range(M_{\sigma, m}(x^{\mathrm{int}}))$ for every $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and hence
+Let $x^{\mathrm{int}} \in \Delta(\mathcal{G}_N(F, T))$ be the uniform average of $\frac{1}{2}(W_{\tilde{F}}^{(1)}(\tau_\ell) + W_{\tilde{F}}^{(0)}(\tau_\ell))$ over all Case-2 pairs $(\sigma, m)$ with $2m - |\sigma| \le N$, all $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and all $\ell \in \{1, \dots, r - k_0 + 1\}$. Since $\Range(\sum A_i) = \sum \Range(A_i)$ for PSD matrices, \eqref{eq:cell-psd} yields $\mathbf{e}_{\tilde{F}} - \mathbf{e}_{F_{\mathbf{k}}} \in \Range(M_{\sigma, m}(x^{\mathrm{int}}))$ for every $\tilde{F} \in \mathcal{F}_1(\sigma, m)$, and hence
 \[
   \mathbf{w}_{\sigma, m} \in \Range\bigl(M_{\sigma, m}(x^{\mathrm{int}})\bigr)
   \qquad \text{for every Case-2 pair } (\sigma, m).
@@ -227,7 +227,7 @@ For each Case-2 pair $(\sigma, m)$, let $C_{\sigma, m} := \mathbf{w}_{\sigma, m}
   \qquad
   x^{(\alpha)} := (1 - \gamma - \beta)\mathbf{e}_{G_0} + \gamma\,\mathbf{e}_{G_1} + \beta\, x^{\mathrm{int}}.
 \]
-For all $\alpha > 0$ small enough that $\gamma + \beta \le \frac{1}{2}$, we have $x^{(\alpha)} \in \Delta(\mathcal{G}_N(F, t))$. Every Case-1 block is a nonnegative combination of PSD matrices $P_{\sigma, m}[G_1]$ and $M_{\sigma, m}(x^{\mathrm{int}})$, hence PSD. For every Case-2 block $(\sigma, m)$, substituting~\eqref{eq:pg1-decomp} gives
+For all $\alpha > 0$ small enough that $\gamma + \beta \le \frac{1}{2}$, we have $x^{(\alpha)} \in \Delta(\mathcal{G}_N(F, T))$. Every Case-1 block is a nonnegative combination of PSD matrices $P_{\sigma, m}[G_1]$ and $M_{\sigma, m}(x^{\mathrm{int}})$, hence PSD. For every Case-2 block $(\sigma, m)$, substituting~\eqref{eq:pg1-decomp} gives
 \[
   M_{\sigma, m}(x^{(\alpha)}) = A_{\sigma, m}\,\mathbf{e}_{F_{\mathbf{k}}}\mathbf{e}_{F_{\mathbf{k}}}^T + \gamma(\mathbf{e}_{F_{\mathbf{k}}}\mathbf{w}_{\sigma, m}^T + \mathbf{w}_{\sigma, m}\mathbf{e}_{F_{\mathbf{k}}}^T) + \beta\, M_{\sigma, m}(x^{\mathrm{int}}),
 \]
@@ -244,7 +244,7 @@ Hence $M_{\sigma, m}(x^{(\alpha)}) \succeq 0$ for every admissible $(\sigma, m)$
 \end{align*}
 and $\dens(x^{(\alpha)}) = k + \alpha - \beta(k - \dens(x^{\mathrm{int}})) = k + \alpha - O_N(\alpha^2) > k$ for all sufficiently small $\alpha > 0$.
 
-Finally, any upper bound $p(w = k+1) \le c_0$ ($c_0 > 0$) is strictly slack as $\alpha \to 0^+$. To defeat any linear inequality $p(w \le k-1) \ge c\, p(w = k+1)$ with $c \in (0, 1)$ (or $p(w = k-1) \ge c\, p(w = k+1)$ when $(\star_1)$ holds), let $G_{k-1} \in \mathcal{G}_N(F, t)$ be the constant-$(k-1)$ $N$-graph (trivially PSD on all blocks), set $\lambda := c\, p_{x^{(\alpha)}}(w = k+1) = c\alpha + O_N(\alpha^2) > 0$, and form the convex combination $\tilde{x}^{(\alpha)} := (1 - \lambda)x^{(\alpha)} + \lambda\,\mathbf{e}_{G_{k-1}}$. Then $\tilde{x}^{(\alpha)}$ remains Order-$N$ PSD, satisfies
+Finally, any upper bound $p(w = k+1) \le c_0$ ($c_0 > 0$) is strictly slack as $\alpha \to 0^+$. To defeat any linear inequality $p(w \le k-1) \ge c\, p(w = k+1)$ with $c \in (0, 1)$ (or $p(w = k-1) \ge c\, p(w = k+1)$ when $(\star_1)$ holds), let $G_{k-1} \in \mathcal{G}_N(F, T)$ be the constant-$(k-1)$ $N$-graph (trivially PSD on all blocks), set $\lambda := c\, p_{x^{(\alpha)}}(w = k+1) = c\alpha + O_N(\alpha^2) > 0$, and form the convex combination $\tilde{x}^{(\alpha)} := (1 - \lambda)x^{(\alpha)} + \lambda\,\mathbf{e}_{G_{k-1}}$. Then $\tilde{x}^{(\alpha)}$ remains Order-$N$ PSD, satisfies
 \[
   p_{\tilde{x}^{(\alpha)}}(w = k-1) \ge \lambda = c\, p_{x^{(\alpha)}}(w = k+1) \ge c(1-\lambda) p_{x^{(\alpha)}}(w = k+1) = c\, p_{\tilde{x}^{(\alpha)}}(w = k+1),
 \]
@@ -303,7 +303,7 @@ Since $G_0, G_1, G_2$ contain no weight-$(k-1)$ edges and $G_{-1}$ contains only
 \[
   \beta\bigl(M_{k-1, k+1}(y) - M_{k-1, k-1}(y)\bigr) = \varepsilon\, p_x(w = k-1) > 0,
 \]
-forcing $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. However, for any step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(t)$ from Theorem~\ref{thm:general-barrier} (with $t < \frac{1}{s+k_0} \le \frac{1}{3}$), every vertex $v \in D$ or $v \in U \setminus e_0$ has $d_{k+1}(v) = 0 < d_{k-1}(v)$, while every vertex $v \in e_0$ has $d_{k+1}(v) = 2t^2 < 2t - t^2 \le d_{k-1}(v)$ (since $3t^2 < 2t$ for $t < 2/3$). Therefore
+forcing $\beta > 0$ and $M_{k-1, k+1}(y) > M_{k-1, k-1}(y)$. However, for any step-function hypergraphon $W = W_{\tilde{F}}^{(b)}(\tau)$ from Theorem~\ref{thm:general-barrier} (with $b \in \{0, 1\}$ and $\tau \in \bigl(0, \frac{1}{s+k_0}\bigr) \subseteq \bigl(0, \frac{1}{3}\bigr)$), every vertex $v$ in $D$ or in a part of $U \setminus e_0$ has $d_{k+1}(v) = 0 < d_{k-1}(v)$, while every vertex $v$ in a part of $e_0$ has $d_{k+1}(v) = 2b\,\tau^2 \le 2\tau^2 < 2\tau - \tau^2 \le d_{k-1}(v)$ (specifically, $d_{k+1}(v) = 0$ on $W_{\tilde{F}}^{(0)}(\tau)$ and $d_{k+1}(v) = 2\tau^2$ on $W_{\tilde{F}}^{(1)}(\tau)$, with $3\tau^2 < 2\tau$ for $\tau < 2/3$). Therefore
 \[
   M_{k-1, k+1}(W) - M_{k-1, k-1}(W) = \int d_{k-1}(v)\bigl(d_{k+1}(v) - d_{k-1}(v)\bigr)\,dv < 0
 \]
@@ -351,7 +351,7 @@ Therefore $|A| - |B| \le \frac{1}{2}|A| + \frac{1}{2}\binom{n}{2} \le \frac{1}{2
 
 \section{Zero-Float Exact Rational Verification and Open Problems}\label{sec:verify}
 
-The accompanying self-contained script \texttt{verify\_barrier.py} (Python~3 standard library only, zero floating-point arithmetic in any assertion) certifies six verification suites in under $10$ seconds using exact \texttt{fractions.Fraction} arithmetic and pivoted rational $LDL^T$ decomposition; Table~\ref{tab:verify} summarizes the verified benchmarks.
+The accompanying self-contained script \texttt{verify\_barrier.py} (Python~3 standard library only, zero floating-point arithmetic in any verification check, and zero \texttt{assert}-only checks so every check remains enforced under both \texttt{python3 -I} and \texttt{python3 -O}) certifies six verification suites in under $10$ seconds using exact \texttt{fractions.Fraction} arithmetic and pivoted rational $LDL^T$ decomposition; Table~\ref{tab:verify} summarizes the verified benchmarks.
 
 \begin{table}[ht]
 \centering
@@ -362,7 +362,7 @@ Suite & Instance \& Order & Exact Rational Check & Outcome \\
 \midrule
 1 & $12$ hypergraph families & Exhaustive $4^{v(F)}$ check of $(\star_1)$ and $(\star_2)$ & PASS \\
 2 & $(K_4^{(3)}, 6)$, Order $5$ ($352$ graphs) & All $5$ blocks PSD, $C_{\max} = \frac{132032320000}{250966707}$, $c \in \{\frac{1}{2}, \frac{99}{100}\}$ & $\dens > 1$ \\
-3 & $(F_5, 5)$, Order $5$ ($199$ graphs) & All $5$ blocks PSD, $W_{\tilde{F}}^{(b)}(t)$ $(F_5,5)$-free, $c \in \{\frac{1}{2}, \frac{99}{100}\}$ & $\dens > 1$ \\
+3 & $(F_5, 5)$, Order $5$ ($199$ graphs) & All $5$ blocks PSD, $W_{\tilde{F}}^{(b)}(\tau)$ $(F_5,5)$-free, $c \in \{\frac{1}{2}, \frac{99}{100}\}$ & $\dens > 1$ \\
 4 & Order-$6$ (\texttt{s0\_m3}, \texttt{s2\_m4}) & $C_0 = \frac{2500}{9}$; $k_0=1$ needs $2$-pt Vandermonde $\{\frac{1}{20}, \frac{1}{10}\}$ & $\dens > 1$ \\
 5 & $k = 2$: $(K_4^{(3)}, 10)$ \& $(F_5, 8)$ & Full alphabet $\{0..9\}$ ($71$ graphs, $10\times 10$), $C_\sigma = \frac{3077500}{14127}$ & $\dens > 2$ \\
 6 & Order-$5$ dichotomy \& peeling & All $220$ $(F_5,5)$ graphs $\le 0$; $32$-graph $(K_4^{(3)},6)$ witness & $M = \frac{101}{100}$ \\
@@ -374,7 +374,7 @@ Suite & Instance \& Order & Exact Rational Check & Outcome \\
 We conclude with two sharp open problems highlighted by our results.
 
 \begin{problem}[Universal Stationary Flag-Algebra Barrier for $(K_4^{(3)}, 4k+2)$]
-Does the Order-$N$ flag-algebra SDP for $\pi_{\N}(K_4^{(3)}, 4k+2)$ ($k \ge 1$) augmented with exact vertex-degree stationarity $\Var_v(d_w(v)) = 0$ (and more strongly, all $1$-flag stationarity equations $\llbracket H\cdot (d_w - M) \rrbracket_{\sigma_1} = 0$ for $H \in \mathcal{F}(\sigma_1, N - 2)$) still satisfy $\SDP_N^{\mathrm{stat}} > k$ for every fixed $N \ge 5$? By Theorem~\ref{thm:stationarity}(c), any proof supported on $\{k-1, k, k+1\}$-weighted $N$-graphs must move beyond mixing $G_0, G_1, G_2, G_{-1}$ with the hypergraphons $W_{\tilde{F}}^{(b)}(t)$, and in fact requires components with $M_{k-1, k+1} > M_{k-1, k-1}$.
+Does the Order-$N$ flag-algebra SDP for $\pi_{\N}(K_4^{(3)}, 4k+2)$ ($k \ge 1$) augmented with exact vertex-degree stationarity $\Var_v(d_w(v)) = 0$ (and more strongly, all $1$-flag stationarity equations $\llbracket H\cdot (d_w - M) \rrbracket_{\sigma_1} = 0$ for $H \in \mathcal{F}(\sigma_1, N - 2)$) still satisfy $\SDP_N^{\mathrm{stat}} > k$ for every fixed $N \ge 5$? By Theorem~\ref{thm:stationarity}(c), any proof supported on $\{k-1, k, k+1\}$-weighted $N$-graphs must move beyond mixing $G_0, G_1, G_2, G_{-1}$ with the hypergraphons $W_{\tilde{F}}^{(b)}(\tau)$, and in fact requires components with $M_{k-1, k+1} > M_{k-1, k-1}$.
 \end{problem}
 
 \begin{problem}[Sparse-Regime Stability for $(K_4^{(3)}, 6)$]
